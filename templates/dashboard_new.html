@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ConnectSign AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="topbar">
+
+    <a href="#home" class="brand">
+        <span class="brand-icon">✋</span>
+        ConnectSign <span class="brand-ai">AI</span>
+    </a>
+
+    <nav class="top-nav">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#workspace" class="nav-link">Workspace</a>
+        <a href="{{ url_for('alphabet') }}" class="nav-link">All Letters</a>
+        <a href="#about" class="nav-link">About</a>
+    </nav>
+
+    <span id="live-clock" class="clock"></span>
+
+</header>
+
+
+<main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                ✦ AI POWERED SIGN LANGUAGE PLATFORM
+            </span>
+
+            <h1>
+                Every gesture<br>
+                tells a <em>story.</em>
+            </h1>
+
+            <p>
+                Breaking communication barriers through intelligent
+                sign language recognition, translation and speech.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#workspace" class="primary-btn">
+                    Start Communicating →
+                </a>
+
+                <a href="{{ url_for('alphabet') }}" class="secondary-btn">
+                    Explore A–Z →
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-art">
+            <div class="hero-circle">
+                <span>🤟</span>
+            </div>
+
+            <div class="floating-note">
+                Every hand has a voice ✨
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- WORKSPACE -->
+
+    <section class="workspace-section" id="workspace">
+
+        <!-- SECTION HEADING -->
+
+        <div class="recognition-heading">
+
+            <span class="eyebrow">
+                LIVE SIGN RECOGNITION
+            </span>
+
+            <h2>Turn gestures into communication.</h2>
+
+            <p>
+                Select a recognition mode, position your hands in front
+                of the camera and let ConnectSign interpret your gestures.
+            </p>
+
+        </div>
+
+
+        <!-- MAIN TWO COLUMN LAYOUT -->
+
+        <div class="recognition-grid">
+
+
+            <!-- LEFT COLUMN: CAMERA -->
+
+            <div class="recognition-card camera-card">
+
+
+                <!-- MODE BUTTONS -->
+
+                <div class="camera-mode-switch">
+
+                    <button class="camera-mode-btn active"
+                            id="word-mode"
+                            type="button">
+
+                        🤟 Word Mode
+
+                    </button>
+
+                    <button class="camera-mode-btn"
+                            id="asl-mode"
+                            type="button">
+
+                        🔤 Letter Mode
+
+                    </button>
+
+                </div>
+
+
+                <!-- MODE DESCRIPTION -->
+
+                <div class="mode-description"
+                     id="selected-mode-label">
+
+                    WORD MODE · ISL WORD RECOGNITION
+
+                </div>
+
+
+                <!-- CAMERA TITLE -->
+
+                <div class="recognition-title">
+                    📷 Live Camera
+                </div>
+
+
+                <!-- CAMERA FEED -->
+
+                <div class="camera-wrap">
+
+                    <img id="video-feed"
+                         src=""
+                         alt="Live camera feed"
+                         style="display:none">
+
+                    <div class="cam-placeholder"
+                         id="cam-placeholder">
+
+                        <div class="cam-icon">📷</div>
+
+                        <p>Click Start Camera to begin</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DETECTION -->
+
+                <div class="detection-info">
+
+                    <div class="detection-label">
+                        CURRENT DETECTION
+                    </div>
+
+                    <div class="detection-current"
+                         id="sign-label">
+                        —
+                    </div>
+
+                    <div class="detection-conf"
+                         id="sign-conf">
+                    </div>
+
+                </div>
+
+
+                <!-- HOLD PROGRESS -->
+
+                <div class="hold-bar-wrap">
+
+                    <div class="hold-bar"
+                         id="hold-bar">
+                    </div>
+
+                </div>
+
+                <div class="hold-label"
+                     id="hold-label">
+
+                    Hold a sign steady to capture it
+
+                </div>
+
+
+                <!-- CAMERA CONTROLS -->
+
+                <div class="camera-controls">
+
+                    <button class="recognition-btn btn-primary"
+                            id="btn-start-cam"
+                            type="button">
+
+                        ▶ Start Camera
+
+                    </button>
+
+                    <button class="recognition-btn btn-secondary"
+                            id="btn-stop-cam"
+                            type="button"
+                            style="display:none">
+
+                        ⏹ Stop Camera
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT COLUMN -->
+
+            <div class="recognition-side">
+
+
+                <!-- LETTER SUGGESTIONS -->
+
+                <div class="candidate-panel"
+                     id="candidate-panel">
+
+                    <h3>Which letter did you sign?</h3>
+
+                    <p>
+                        Choose the closest match from the suggestions.
+                    </p>
+
+                    <div class="candidate-options"
+                         id="candidate-options">
+                    </div>
+
+                </div>
+
+
+                <!-- WORD CONFIRMATION -->
+
+                <div class="pending-actions"
+                     id="pending-actions">
+
+                    <div class="pending-word-display"
+                         id="pending-word-display">
+                    </div>
+
+                    <div class="pending-buttons">
+
+                        <button class="btn-confirm"
+                                id="btn-confirm"
+                                type="button">
+
+                            ✓ Confirm & Add
+
+                        </button>
+
+                        <button class="btn-skip"
+                                id="btn-skip"
+                                type="button">
+
+                            ✕ Skip
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SENTENCE BUILDER -->
+
+                <div class="recognition-card"
+                     id="sentence">
+
+                    <div class="recognition-title">
+                        💬 Your Sentence
+                    </div>
+
+                    <div class="sentence-box empty"
+                         id="sentence-box">
+
+                        Your sentence builds here...
+
+                    </div>
+
+                    <div class="custom-input-row">
+
+                        <input
+                            class="custom-input"
+                            id="custom-text-input"
+                            type="text"
+                            placeholder="Type a name or word..."
+                        >
+
+                        <button class="recognition-btn btn-success"
+                                id="btn-add-custom"
+                                type="button">
+
+                            + Add
+
+                        </button>
+
+                    </div>
+
+                    <div class="sentence-actions">
+
+                        <button class="recognition-btn btn-secondary"
+                                id="btn-undo"
+                                type="button">
+
+                            ↩ Undo
+
+                        </button>
+
+                        <button class="recognition-btn btn-danger"
+                                id="btn-clear"
+                                type="button">
+
+                            🗑 Clear
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TRANSLATION -->
+
+                <div class="recognition-card"
+                     id="translate">
+
+                    <div class="recognition-title">
+                        🌍 Translation & Speech
+                    </div>
+
+                    <p class="translation-description">
+
+                        Translate your sentence into your preferred
+                        language and convert it into speech.
+
+                    </p>
+
+                    <div class="translation-box">
+
+                        <div class="translation-header">
+
+                            <select class="lang-select"
+                                    id="lang-select">
+
+                                {% for lang in languages %}
+
+                                <option value="{{ lang }}">
+                                    {{ lang }}
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                        <div class="translated-text empty"
+                             id="translated-text">
+
+                            Translation appears here
+
+                        </div>
+
+                    </div>
+
+                    <div class="translation-actions">
+
+                        <button class="recognition-btn btn-dark"
+                                id="btn-translate"
+                                type="button">
+
+                            🌐 Translate
+
+                        </button>
+
+                        <button class="recognition-btn btn-primary"
+                                id="btn-speak"
+                                type="button">
+
+                            🔊 Speak
+
+                        </button>
+
+                        <button class="recognition-btn btn-success"
+                                id="btn-speak-en"
+                                type="button">
+
+                            🔊 English
+
+                        </button>
+
+                    </div>
+
+                    <audio id="audio-player"
+                           style="display:none">
+                    </audio>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ALL LETTERS PREVIEW -->
+
+        <section class="alphabet-preview">
+
+            <span class="eyebrow">
+                LEARN THE ALPHABET
+            </span>
+
+            <h2>Explore all 26 letters.</h2>
+
+            <p>
+                Learn the ASL alphabet and explore the hand
+                configurations used for fingerspelling.
+            </p>
+
+            <a href="{{ url_for('alphabet') }}"
+               class="primary-btn">
+
+                View All Letters →
+
+            </a>
+
+        </section>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="about-section" id="about">
+
+        <span class="eyebrow">
+            ABOUT CONNECTSIGN
+        </span>
+
+        <h2>Communication without barriers.</h2>
+
+        <p>
+
+            ConnectSign AI aims to make communication more accessible
+            through artificial intelligence and sign language technology.
+            It combines gesture recognition, sentence construction,
+            translation and speech in one platform.
+
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <h3>ConnectSign AI</h3>
+
+        <p>Turning Gestures into Communication.</p>
+
+        <span>Made with ♡ for accessible communication.</span>
+
+    </footer>
+
+</main>
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast"></div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

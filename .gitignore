@@ -1,0 +1,25 @@
+
+# Datasets
+dataset/
+datasets/
+**/dataset/
+**/datasets/
+
+# Virtual environments
+venv/
+venv311/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
