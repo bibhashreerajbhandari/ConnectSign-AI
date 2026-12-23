@@ -1,0 +1,147 @@
+CONNECTSIGN AI - DASHBOARD HTML AND CSS CHANGES
+================================================
+
+A) HTML CHANGES
+---------------
+
+Open:
+templates/dashboard_new.html
+
+1. Find the existing mode selection section.
+
+2. Replace the old three mode cards with TWO cards:
+
+<div class="mode-grid">
+
+    <div class="mode-card active" id="word-mode">
+        <div class="mode-icon">🤟</div>
+        <h3>Word Mode</h3>
+        <p>Recognize complete ISL words and gestures.</p>
+    </div>
+
+    <div class="mode-card" id="asl-mode">
+        <div class="mode-icon">🔤</div>
+        <h3>Letter Mode</h3>
+        <p>Recognize individual ASL alphabet letters.</p>
+    </div>
+
+</div>
+
+3. Add this element near the mode selection section:
+
+<div id="selected-mode-label">
+    WORD MODE · ISL WORD RECOGNITION
+</div>
+
+4. Remove the old alphabet-info section if it exists:
+
+<div class="alphabet-info">
+    ...
+</div>
+
+5. Make sure the dashboard loads the external JavaScript file.
+
+Add this before the closing </body> tag:
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+IMPORTANT:
+If your HTML already contains the old dashboard JavaScript
+inside a <script> tag, remove that old JavaScript.
+Do not run both old and new dashboard JavaScript together.
+
+
+B) CSS CHANGES
+--------------
+
+Open:
+static/css/dashboard.css
+
+Add the following CSS at the END of the file:
+
+/* MODE SELECTION */
+
+.mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 760px;
+}
+
+.mode-card {
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.mode-card:hover {
+    transform: translateY(-3px);
+}
+
+.mode-card.active {
+    border: 2px solid #c5a7f2;
+    box-shadow: 0 0 18px rgba(197, 167, 242, 0.22);
+}
+
+#selected-mode-label {
+    margin-top: 12px;
+    color: #c5a7f2;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+
+/* RESPONSIVE MODE CARDS */
+
+@media (max-width: 600px) {
+    .mode-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+C) MODEL FILES
+--------------
+
+Make sure these three files are in your main ConnectSign folder,
+at the same level as app.py:
+
+1. isl_lstm_model.keras
+2. labels.npy
+3. asl_landmark_model.pkl
+
+
+D) RUN THE PROJECT
+------------------
+
+Open the VS Code terminal.
+
+Run:
+
+.\venv311\Scripts\python.exe app.py
+
+Then open:
+
+http://127.0.0.1:5000/dashboard
+
+
+E) EXPECTED BEHAVIOUR
+---------------------
+
+WORD MODE:
+- Uses the ISL LSTM word recognition model.
+- Does not run the ASL alphabet classifier.
+
+LETTER MODE:
+- Uses the ASL alphabet landmark classifier.
+- Does not run the ISL word model.
+
+CAMERA:
+- Both modes use the same webcam.
+- Switching modes stops and restarts the camera automatically.
+
+SENTENCE BUILDER:
+- Confirmed ISL words are added as words.
+- Confirmed ASL letters are combined into letter sequences.
+- Switching modes does not clear the sentence.
+- Translation and speech remain available.
